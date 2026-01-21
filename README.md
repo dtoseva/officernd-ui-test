@@ -4,7 +4,7 @@ The main goal of the test is to validate the Member page filtering functionality
 
 TEST SCENARIO
 1. Navigate to https://staging.officernd.com/login
-2. Login with credentioals
+2. Login with credentials
 3. Open Members page
 4. Apply filter by Name=zara
 5. Validate that exactly 2 results are display in the grid
@@ -29,13 +29,16 @@ full altomation of the login process. For that reason, login is not fully authom
 reCAPTCHA Enterprise requires real user interaction. Automated clicks are blocked.
 Attempting to bypass CAPTCHA in unstable and not a best practice.
 Solution:
-- Login is perform manually once
+- Login is performed manually once
 - Authentication session is stored in auth.json
 - All test reused this session state
 
 HOW TO RUN TEST
 - Install dependancies
     npm install
+    npm init playwright@latest
+    npx playwright install
+    npm install dotenv
 - Configure environment variables -  create .env file
     BASE_URL=https://staging.officernd.com
     USER_EMAIL=automated@test.yordanka
@@ -52,6 +55,7 @@ HOW TO RUN TEST
 TECHNOLOGIES USED
 - Playwright
 - TypeScript
+- dotenv
 - Google reCAPTCHA-aware auth. strategy
 
 
